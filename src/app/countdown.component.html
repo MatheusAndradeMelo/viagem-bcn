@@ -1,0 +1,43 @@
+<section class="countdown">
+  <div class="countdown__content">
+    <span class="countdown__eyebrow">✈ PRÓXIMA PARAGEM</span>
+
+    <h1>Barcelona</h1>
+
+    <p class="countdown__subtitle">
+      A aventura está a chegar!
+    </p>
+
+    <div class="countdown__timer">
+      <div class="countdown__unit">
+        <strong>{{ remainingTime.days }}</strong>
+        <span>Dias</span>
+      </div>
+
+      <div class="countdown__separator">:</div>
+
+      <div class="countdown__unit">
+        <strong>{{ remainingTime.hours.toString().padStart(2, '0') }}</strong>
+        <span>Horas</span>
+      </div>
+
+      <div class="countdown__separator">:</div>
+
+      <div class="countdown__unit">
+        <strong>{{ remainingTime.minutes.toString().padStart(2, '0') }}</strong>
+        <span>Minutos</span>
+      </div>
+
+      <div class="countdown__separator">:</div>
+
+      <div class="countdown__unit">
+        <strong>{{ remainingTime.seconds.toString().padStart(2, '0') }}</strong>
+        <span>Segundos</span>
+      </div>
+    </div>
+
+    <p class="countdown__date">
+      📅 7 de novembro de 2026
+    </p>
+  </div>
+</section>

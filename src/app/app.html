@@ -1,0 +1,264 @@
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Barcelona, início"
+    ><span class="brand-mark">B.</span><span>FIELD NOTES <small>BARCELONA · 2026</small></span></a
+  >
+  <nav>
+    <a href="#itinerary">ROTEIRO</a><a href="#stops">OS CLUBES</a><a href="#city">A CIDADE</a>
+  </nav>
+  <a class="top-date" href="#itinerary">07 NOV <span>↗</span></a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span> GUIA DE VIAGEM · 1 DIA EM BARCELONA</p>
+      <h1>One day.<br /><em>Our</em> Barcelona.</h1>
+      <div class="countdown-section">
+        <app-countdown></app-countdown>
+      </div>
+      <p class="hero-intro">
+        Duas pessoas, uma cidade inteira e um roteiro feito para aproveitar cada momento — dos
+        cantos históricos às paradas que viemos conhecer.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#itinerary">Explorar o roteiro <span>↓</span></a
+        ><a class="text-link" href="#story">A história de Matheus & Gabriel <span>↗</span></a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="meta-label">DATA</span><strong>07 NOV 2026</strong></div>
+        <div><span class="meta-label">DURAÇÃO</span><strong>UM DIA INTEIRO</strong></div>
+        <div><span class="meta-label">VIBE</span><strong>URBANA · LIVRE · NOSSA</strong></div>
+      </div>
+    </div>
+    <div class="hero-caption"><span>41°23' N — 2°10' E</span><span>CATALUNYA, ESPAÑA</span></div>
+    <div class="hero-index">01 <span>/ 04</span></div>
+  </section>
+
+  <section class="intro section-wrap" id="city">
+    <div class="section-kicker">01 / THE PLAN</div>
+    <div class="intro-main">
+      <h2>Barcelona não se visita.<br /><em>Se vive.</em></h2>
+      <p>
+        Montámos um dia que mistura arquitetura, ruas antigas, boa comida e as duas paradas que
+        vocês querem conhecer. O plano é uma bússola, não uma obrigação: aproveitem o caminho e
+        deixem espaço para improvisar.
+      </p>
+    </div>
+    <div class="stat-row">
+      <div><strong>08</strong><span>PARADAS SUGERIDAS</span></div>
+      <div><strong>10h</strong><span>DE DESCOBERTAS</span></div>
+      <div><strong>02</strong><span>CLUBES NO PLANO</span></div>
+      <div><strong>∞</strong><span>HISTÓRIAS PARA CONTAR</span></div>
+    </div>
+  </section>
+
+  <section class="itinerary-section" id="itinerary">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">02 / DAY BY DAY</div>
+          <h2>O nosso <em>roteiro.</em></h2>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>PROGRESSO DO DIA</span><strong>{{ progress }}%</strong>
+          </div>
+          <div class="progress-track"><span [style.width.%]="progress"></span></div>
+          <small>{{ completedStops.size }} de {{ stops.length }} paradas concluídas</small>
+        </div>
+      </div>
+      <div class="timeline">
+        @for (stop of stops; track stop.title; let i = $index) {
+          <article
+            class="stop-card"
+            [class.is-done]="isCompleted(i)"
+            [id]="i === 2 || i === 5 ? 'stops' : null"
+          >
+            <div class="stop-time">
+              <span>{{ stop.period }}</span
+              ><strong>{{ stop.time }}</strong
+              ><i>{{ i + 1 }}</i>
+            </div>
+            <div class="stop-photo">
+              <img [src]="stop.image" [alt]="stop.title" loading="lazy" /><span class="photo-tag">{{
+                stop.tag
+              }}</span
+              ><button
+                class="complete-button"
+                type="button"
+                (click)="toggleStop(i)"
+                [attr.aria-label]="
+                  isCompleted(i) ? 'Desmarcar parada' : 'Marcar parada como concluída'
+                "
+              >
+                {{ isCompleted(i) ? '✓' : '○' }}
+              </button>
+            </div>
+            <div class="stop-info">
+              <div class="stop-area">{{ stop.area }}</div>
+              <h3>{{ stop.title }}</h3>
+              <p>{{ stop.description }}</p>
+              <div class="stop-bottom">
+                <span>◷ {{ stop.duration }}</span
+                ><a [href]="stop.mapUrl" target="_blank" rel="noopener noreferrer"
+                  >ABRIR MAPA <b>↗</b></a
+                >
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <p class="route-note">
+        <strong>Nota de planeamento:</strong> os horários são sugestões. Confiram os horários dos
+        transportes, as reservas e a situação dos clubes antes de viajar; se o tempo apertar,
+        priorizem as duas visitas e escolham dois ou três pontos turísticos.
+      </p>
+    </div>
+  </section>
+
+  <section class="club-section section-wrap">
+    <div class="section-kicker">03 / THE STOPS WE CAME FOR</div>
+    <div class="club-heading">
+      <h2>As paradas<br /><em>principais.</em></h2>
+      <p>
+        Reservámos espaço no roteiro para os dois locais que vocês mencionaram. Contactem os
+        estabelecimentos antes da viagem para confirmar admissão, morada exata e regras.
+      </p>
+    </div>
+    <div class="club-grid">
+      <article class="club-card">
+        <div class="club-img">
+          <img
+            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85"
+            alt="Interior de lounge acolhedor"
+            loading="lazy"
+          /><span>STOP 01 / POBLE-SEC</span>
+        </div>
+        <div class="club-content">
+          <div class="club-topline"><span>THE HASher CLUB</span><span>01</span></div>
+          <h3>The Hasher Club</h3>
+          <p>Carrer de Radas, 13 · Barcelona</p>
+          <p class="club-description">
+            Parada no bairro de Poble-sec. A morada aparece em diretórios públicos; confirmem
+            diretamente se o espaço mantém o mesmo endereço e quais são as condições de acesso.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=The+Hasher+Club+Carrer+de+Radas+13+Barcelona"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-dark"
+            >Ver no mapa <span>↗</span></a
+          >
+        </div>
+      </article>
+      <article class="club-card">
+        <div class="club-img">
+          <img
+            src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1400&q=85"
+            alt="Ambiente social com luzes quentes"
+            loading="lazy"
+          /><span>STOP 02 / EIXAMPLE</span>
+        </div>
+        <div class="club-content">
+          <div class="club-topline"><span>GORILLA SOCIAL CLUB</span><span>02</span></div>
+          <h3>Gorilla Social Club</h3>
+          <p>Carrer de Cartagena, 204 · Barcelona</p>
+          <p class="club-description">
+            Uma segunda paragem prevista na zona de Eixample. Confirmem a localização, a política de
+            membros e os horários diretamente com o clube.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Gorilla+Social+Club+Carrer+Cartagena+204+Barcelona"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-dark"
+            >Ver no mapa <span>↗</span></a
+          >
+        </div>
+      </article>
+    </div>
+    <div class="legal-note">
+      <span>ℹ</span>
+      <p>
+        <strong>Antes de irem:</strong> estes espaços são anunciados como associações privadas, não
+        cafés abertos ao público em geral. A entrada pode exigir adesão e aprovação prévias; não
+        contem com acesso garantido nem com a possibilidade de entrar sem confirmação. Respeitem a
+        legislação local e não conduzam sob efeito de substâncias.
+      </p>
+    </div>
+  </section>
+
+  <section class="city-picks">
+    <div class="city-picks-image"></div>
+    <div class="city-picks-copy">
+      <div class="section-kicker">04 / IF WE HAVE TIME</div>
+      <h2>Mais cidade.<br /><em>Menos pressa.</em></h2>
+      <p>
+        Se o roteiro estiver a correr bem, escolham uma destas extensões. Num só dia, não vale a
+        pena tentar ver tudo.
+      </p>
+      <div class="pick-list">
+        <div>
+          <span>01</span>
+          <p>
+            <strong>Casa Batlló</strong
+            ><small>Arquitetura de Gaudí · ver a fachada no Passeig de Gràcia</small>
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Casa+Batllo+Barcelona"
+            target="_blank"
+            rel="noopener noreferrer"
+            >↗</a
+          >
+        </div>
+        <div>
+          <span>02</span>
+          <p>
+            <strong>Mercat de la Boqueria</strong
+            ><small>Paragem para petiscar · confirmar horário do mercado</small>
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Mercat+de+la+Boqueria+Barcelona"
+            target="_blank"
+            rel="noopener noreferrer"
+            >↗</a
+          >
+        </div>
+        <div>
+          <span>03</span>
+          <p>
+            <strong>El Born à noite</strong><small>Ruelas, bares e jantar para fechar o dia</small>
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=El+Born+Barcelona"
+            target="_blank"
+            rel="noopener noreferrer"
+            >↗</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section" id="story">
+    <div class="story-bg"></div>
+    <div class="story-overlay"></div>
+    <div class="story-content">
+      <div class="section-kicker">A PERSONAL CHAPTER · 07.11.26</div>
+      <p class="story-pretitle">A trip to remember</p>
+      <h2>MATHEUS <span>&</span><br />GABRIEL</h2>
+      <p>Two cousins. One city.<br />One unforgettable day.</p>
+      <a class="button button-light" href="#top">Voltar ao início <span>↑</span></a>
+      <div class="story-bottom"><span>OUR STORY</span><span>BARCELONA, ESPAÑA</span></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="#top"
+    ><span class="brand-mark">B.</span><span>FIELD NOTES <small>BARCELONA · 2026</small></span></a
+  >
+  <p>Feito para Matheus & Gabriel, com vontade de explorar.</p>
+  <a href="#top">VOLTAR AO TOPO ↑</a>
+</footer>

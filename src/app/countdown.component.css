@@ -1,0 +1,112 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.countdown {
+  min-height: auto;
+  display: block;
+  padding: 0;
+  color: #fff;
+  font-family: inherit;
+  text-align: left;
+  background: none;
+}
+
+.countdown__content {
+  width: 100%;
+  max-width: 540px;
+  padding: 20px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.countdown__eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.countdown h1 {
+  margin: 0;
+}
+
+.countdown__subtitle {
+  margin: 8px 0 22px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.countdown__timer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.countdown__unit {
+  min-width: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.countdown__unit strong {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.countdown__separator {
+  padding-bottom: 18px;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.countdown__date {
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 520px) {
+  .countdown__content {
+    padding: 16px 0;
+  }
+
+  .countdown__timer {
+    gap: 8px;
+  }
+
+  .countdown__unit {
+    min-width: 0;
+  }
+
+  .countdown__unit strong {
+    font-size: 26px;
+  }
+
+  .countdown__unit span {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .countdown__separator {
+    font-size: 18px;
+  }
+}
